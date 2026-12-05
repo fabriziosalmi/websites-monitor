@@ -71,6 +71,7 @@ def check_mixed_content(website: str) -> str:
         for element in style_elements:
             style_content = element.get('style', '') if element.has_attr('style') else element.get_text()
             if style_content:
+                # slopless-disable-next-line VBC-034 -- the regex finds http:// URLs: that is what the mixed-content check reports
                 http_urls = re.findall(r'url\(["\']?(http://[^"\')\s]+)["\']?\)', style_content)
                 for url in http_urls:
                     mixed_content_found.append(f"CSS url(): {url}")
